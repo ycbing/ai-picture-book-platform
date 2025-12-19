@@ -1,0 +1,205 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply box-border;
+  }
+  
+  html {
+    @apply antialiased;
+  }
+  
+  body {
+    @apply bg-gradient-to-b from-cream to-cream-dark min-h-screen;
+    @apply text-text-primary font-sans;
+  }
+  
+  /* 自定义滚动条 */
+  ::-webkit-scrollbar {
+    @apply w-2;
+  }
+  
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    @apply bg-candy-pink/20 rounded-full;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-candy-pink/30;
+  }
+}
+
+@layer components {
+  /* 渐变背景 */
+  .bg-gradient-strawberry {
+    @apply bg-gradient-to-br from-candy-pink to-candy-pink-light;
+  }
+  
+  .bg-gradient-sunset {
+    @apply bg-gradient-to-br from-candy-peach to-candy-pink;
+  }
+  
+  .bg-gradient-dream {
+    @apply bg-gradient-to-br from-candy-lavender to-candy-pink;
+  }
+  
+  .bg-gradient-ocean {
+    @apply bg-gradient-to-br from-candy-sky to-candy-mint;
+  }
+  
+  .bg-gradient-spring {
+    @apply bg-gradient-to-br from-candy-mint to-candy-lemon;
+  }
+}
+
+@layer utilities {
+  /* 减少动效偏好 */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+
+/* src/styles/index.css - 添加到文件末尾 */
+
+@layer components {
+  /* 渐变文字 */
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-candy-pink to-candy-lavender;
+  }
+  
+  /* 玻璃态效果 */
+  .glass {
+    @apply bg-white/80 backdrop-blur-lg;
+  }
+  
+  /* 悬浮卡片效果 */
+  .float-card {
+    @apply transition-all duration-300 ease-kawaii-out-soft;
+    @apply hover:-translate-y-1 hover:shadow-kawaii-hover;
+  }
+}
+
+@layer utilities {
+  /* 文字渐变动画 */
+  @keyframes gradient-x {
+    0%, 100% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+  }
+  
+  .animate-gradient-x {
+    background-size: 200% 200%;
+    animation: gradient-x 3s ease infinite;
+  }
+  
+  /* 淡入动画 - 延迟版本 */
+  .animate-fade-in-up-delay-1 {
+    animation: fadeInUp 0.5s cubic-bezier(0.23, 1, 0.32, 1) 0.1s both;
+  }
+  
+  .animate-fade-in-up-delay-2 {
+    animation: fadeInUp 0.5s cubic-bezier(0.23, 1, 0.32, 1) 0.2s both;
+  }
+  
+  .animate-fade-in-up-delay-3 {
+    animation: fadeInUp 0.5s cubic-bezier(0.23, 1, 0.32, 1) 0.3s both;
+  }
+}
+
+/* src/styles/index.css - 添加到文件末尾 */
+
+@layer utilities {
+  /* 翻书动画 */
+  @keyframes pageFlip {
+    0% {
+      transform: rotateY(0deg);
+    }
+    100% {
+      transform: rotateY(-180deg);
+    }
+  }
+  
+  .animate-page-flip {
+    animation: pageFlip 0.6s ease-in-out;
+    transform-style: preserve-3d;
+  }
+  
+  /* 脉冲发光 */
+  @keyframes pulseGlow {
+    0%, 100% {
+      box-shadow: 0 0 0 0 rgba(255, 143, 171, 0.4);
+    }
+    50% {
+      box-shadow: 0 0 0 10px rgba(255, 143, 171, 0);
+    }
+  }
+  
+  .animate-pulse-glow {
+    animation: pulseGlow 2s infinite;
+  }
+  
+  /* 打字机效果 */
+  @keyframes typing {
+    from { width: 0 }
+    to { width: 100% }
+  }
+  
+  .animate-typing {
+    overflow: hidden;
+    white-space: nowrap;
+    animation: typing 2s steps(40, end);
+  }
+}
+
+
+/* src/styles/index.css - 添加到文件末尾 */
+
+@layer utilities {
+  /* 隐藏滚动条但保持滚动功能 */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  
+  /* 行数限制 */
+  .line-clamp-1 {
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
